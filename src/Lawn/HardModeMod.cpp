@@ -1,9 +1,8 @@
 #include "HardModeMod.h"
 
-#include "misc/SexyAppBase.h"
+#include "FileSystem.h"
 
 #include <algorithm>
-#include <cstdio>
 #include <fstream>
 #include <string>
 
