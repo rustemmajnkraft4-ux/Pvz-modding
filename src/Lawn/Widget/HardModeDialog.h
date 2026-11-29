@@ -7,10 +7,10 @@
 #include <memory>
 
 class LawnApp;
+class LawnEditWidget;
 namespace Sexy
 {
 class Checkbox;
-class EditWidget;
 }
 
 class HardModeDialog : public LawnDialog, public Sexy::EditListener, public Sexy::CheckboxListener
@@ -24,7 +24,7 @@ protected:
 
 public:
 	std::unique_ptr<Sexy::Checkbox> mNoMowersCheckbox;
-	std::unique_ptr<Sexy::EditWidget> mMultEdit;
+	std::unique_ptr<LawnEditWidget> mMultEdit;
 
 public:
 	HardModeDialog(LawnApp* theApp);

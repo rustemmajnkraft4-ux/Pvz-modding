@@ -7,7 +7,6 @@
 #include "widget/EditWidget.h"
 #include "widget/WidgetManager.h"
 
-#include <cctype>
 #include <string>
 
 HardModeDialog::HardModeDialog(LawnApp* theApp) :
@@ -75,7 +74,6 @@ void HardModeDialog::CheckboxChecked(int theId, bool checked)
 
 void HardModeDialog::EditWidgetText(int, const std::string&)
 {
-	// Enter = OK
 	ButtonDepress(mId + 2000);
 }
 
