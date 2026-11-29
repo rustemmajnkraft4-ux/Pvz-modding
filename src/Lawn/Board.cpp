@@ -19,6 +19,7 @@
  * along with PvZ-Portable. If not, see <https://www.gnu.org/licenses/>.
  */
 
+#include "HardModeMod.h"
 #include <time.h>
 #include <algorithm>
 #include <SDL3/SDL.h>
@@ -1590,6 +1591,9 @@ void Board::PlaceRake()
 
 void Board::InitLawnMowers()
 {
+	if (HardMode_NoMowers())
+		return;
+
 	GameMode aGameMode = mApp->mGameMode;
 	// levels that never have lawn mowers
 	if (aGameMode == GameMode::GAMEMODE_CHALLENGE_BEGHOULED || aGameMode == GameMode::GAMEMODE_CHALLENGE_BEGHOULED_TWIST ||
@@ -2632,6 +2636,29 @@ Zombie* Board::AddZombieInRow(ZombieType theZombieType, int theRow, int theFromW
 			mZombies.DataArrayAlloc()->ZombieInitialize(theRow, ZombieType::ZOMBIE_BOBSLED, false, aZombie, theFromWave);
 		}
 	}
+
+	// Hard mode: spawn multiplier (every real zombie placement, not wave table)
+	static bool sHardModeExpanding = false;
+	if (!sHardModeExpanding &&
+		theZombieType != ZombieType::ZOMBIE_BOSS &&
+		theZombieType != ZombieType::ZOMBIE_BACKUP_DANCER &&
+		theZombieType != ZombieType::ZOMBIE_FLAG)
+	{
+		const int aMult = HardMode_SpawnMultiplier();
+		if (aMult > 1)
+		{
+			sHardModeExpanding = true;
+			for (int i = 1; i < aMult; i++)
+			{
+				if (mZombies.mSize >= mZombies.mMaxSize - 1)
+					break;
+				const int aExtraRow = PickRowForNewZombie(theZombieType);
+				AddZombieInRow(theZombieType, aExtraRow, theFromWave);
+			}
+			sHardModeExpanding = false;
+		}
+	}
+
 	return aZombie;
 }
 
