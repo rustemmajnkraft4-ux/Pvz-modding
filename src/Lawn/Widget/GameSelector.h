@@ -84,6 +84,7 @@ public:
 	NewLawnButton*              mChangeUserButton;
 	NewLawnButton*              mZombatarButton;             //+0xC0
 	NewLawnButton*              mAchievementsButton;        //+0xC4
+	NewLawnButton*				mHardModeButton;
 	Widget*                     mOverlayWidget;
 	bool                        mStartingGame;
 	int                         mStartingGameCounter;
