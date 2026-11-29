@@ -64,7 +64,8 @@ private:
 		GameSelector_ZenGarden,
 		GameSelector_Survival,
 		GameSelector_Zombatar,
-		GameSelector_Achievements
+		GameSelector_Achievements,
+		GameSelector_HardMode
 	};
 
 public:

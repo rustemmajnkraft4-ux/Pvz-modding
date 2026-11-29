@@ -26,6 +26,8 @@
 #include "ZombatarWidget.h"
 #include "../ZenGarden.h"
 #include "GameSelector.h"
+#include "HardModeDialog.h"
+#include "../HardModeMod.h"
 #include "../../LawnApp.h"
 #include "AlmanacDialog.h"
 #include "../../Resources.h"
@@ -337,6 +339,19 @@ GameSelector::GameSelector(LawnApp* theApp)
 	mLeafReanimID = mApp->ReanimationGetID(aLeafReanim);
 	mLeafCounter = 50;
 
+	
+	mHardModeButton = MakeNewButton(
+		GameSelector::GameSelector_HardMode,
+		this,
+		"HARD",
+		Sexy::FONT_DWARVENTODCRAFT18,
+		Sexy::IMAGE_SELECTORSCREEN_OPTIONS1,
+		Sexy::IMAGE_SELECTORSCREEN_OPTIONS2,
+		Sexy::IMAGE_SELECTORSCREEN_OPTIONS2
+	).release();
+	mHardModeButton->Resize(10, 250, Sexy::IMAGE_SELECTORSCREEN_OPTIONS1->mWidth, Sexy::IMAGE_SELECTORSCREEN_OPTIONS1->mHeight + 10);
+	mHardModeButton->mClip = false;
+
 	SyncProfile(false);
 	mApp->PlaySample(Sexy::SOUND_ROLL_IN);
 
@@ -358,6 +373,7 @@ GameSelector::GameSelector(LawnApp* theApp)
 	AddWidget(mPuzzleButton);
 	AddWidget(mMinigameButton);
 	AddWidget(mAdventureButton);
+	AddWidget(mHardModeButton);
 	AddWidget(mOptionsButton);
 	AddWidget(mQuitButton);
 	AddWidget(mHelpButton);
@@ -827,6 +843,8 @@ void GameSelector::Update()
 			mZenGardenButton->mMouseVisible = true;
 			mHelpButton->mMouseVisible = true;
 			mOptionsButton->mMouseVisible = true;
+	mHardModeButton->mMouseVisible = true;
+	mHardModeButton->mBtnNoDraw = false;
 			mQuitButton->mMouseVisible = true;
 			mStoreButton->mMouseVisible = true;
 			mAlmanacButton->mMouseVisible = true;
@@ -1222,6 +1240,10 @@ void GameSelector::ButtonDepress(int theId)
 	case GameSelector::GameSelector_Options:
 		mApp->DoNewOptions(true);
 		break;
+	case GameSelector::GameSelector_HardMode:
+		ShowHardModeDialog(mApp);
+		break;
+
 	case GameSelector::GameSelector_ChangeUser:
 		mApp->DoUserDialog();
 		break;
